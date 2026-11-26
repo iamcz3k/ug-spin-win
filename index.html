@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b12"><meta name="description" content="Try the Uganda Spin & Win wheel. Ten spins, fun demo results and easy WhatsApp sharing.">
+<title>Uganda Spin & Win</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#111522;--panel2:#171d2c;--line:#252d40;--muted:#9aa5bb;--text:#f5f7ff;--lime:#c8ff55;--purple:#9878ff;--pink:#ff6b9d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#202c47 0,transparent 48%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button{font:inherit}.wrap{max-width:1080px;margin:auto;padding:22px 18px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0 26px}.wordmark{font:700 17px 'Space Grotesk';letter-spacing:-.6px}.wordmark span{color:var(--lime)}.pill{border:1px solid var(--line);background:#111827;color:#b9c4d9;border-radius:999px;padding:8px 11px;font-size:12px;display:flex;align-items:center;gap:7px}.pill i{width:7px;height:7px;background:var(--lime);border-radius:50%;display:inline-block}
+.hero{text-align:center;max-width:680px;margin:12px auto 24px}.eyebrow{color:var(--lime);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}.hero h1{font:700 clamp(34px,7vw,58px)/1.02 'Space Grotesk';letter-spacing:-2.4px;margin:13px 0}.hero h1 span{color:var(--lime)}.hero p{color:var(--muted);line-height:1.65;font-size:14px;margin:0 auto;max-width:520px}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px;align-items:stretch}.panel{background:linear-gradient(160deg,#151b2a,#0f1320);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 18px 60px #0004}.wheel-panel{display:flex;flex-direction:column;align-items:center}.panel-head{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panel-head strong{font:600 15px 'Space Grotesk'}.spins{font-size:12px;color:var(--muted);background:#222a3b;border-radius:99px;padding:8px 11px}.spins b{color:var(--lime)}
+.wheel-box{position:relative;width:min(100%,410px);aspect-ratio:1;margin:8px auto 16px}.wheel-box canvas{width:100%;height:100%;filter:drop-shadow(0 12px 22px #0008)}.pointer{position:absolute;top:-5px;left:50%;transform:translateX(-50%);z-index:2;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid #fff;filter:drop-shadow(0 3px 5px #0008)}.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:#0b0e17;border:5px solid #fff;display:grid;place-items:center;box-shadow:0 0 0 5px #0b0e17;color:var(--lime);font:700 13px 'Space Grotesk'}
+.spin-btn{width:min(100%,310px);border:0;border-radius:14px;background:var(--lime);color:#10150a;font-weight:800;padding:16px 20px;display:flex;justify-content:center;align-items:center;gap:9px;cursor:pointer;box-shadow:0 7px 0 #86b52d;transition:transform .15s,filter .15s}.spin-btn:active{transform:translateY(3px);box-shadow:0 4px 0 #86b52d}.spin-btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.5)}
+.note{font-size:11px;color:#8591a8;text-align:center;line-height:1.5;margin:14px 0 0;max-width:340px}
+.side{display:flex;flex-direction:column;gap:14px}.result{min-height:210px;display:flex;flex-direction:column;justify-content:center}.result .label{font-size:11px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;font-weight:700}.amount{font:700 clamp(34px,5vw,48px) 'Space Grotesk';letter-spacing:-1.8px;margin:10px 0 3px;color:var(--lime)}.result p{font-size:13px;color:var(--muted);line-height:1.55;margin:4px 0 17px}.demo-tag{display:inline-flex;align-items:center;gap:6px;background:#302516;color:#ffd58b;border:1px solid #60451e;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;width:max-content}.share{width:100%;border:1px solid #365c42;background:#14251b;color:#b9ffcb;border-radius:12px;padding:13px;font-weight:700;display:flex;justify-content:center;align-items:center;gap:9px;cursor:pointer}.share:disabled{opacity:.4;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#111725;border:1px solid var(--line);border-radius:15px;padding:14px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font:700 22px 'Space Grotesk';margin-top:5px}
+.ad-slot{margin:20px 0 0;border:1px dashed #343d50;border-radius:16px;min-height:82px;display:flex;align-items:center;justify-content:center;color:#69758b;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.info{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.info article{background:#101522;border:1px solid var(--line);border-radius:16px;padding:15px}.info i{color:var(--lime);width:18px;height:18px}.info h3{font:600 13px 'Space Grotesk';margin:10px 0 5px}.info p{font-size:11px;line-height:1.55;color:var(--muted);margin:0}
+.disclaimer{margin:20px 0 0;padding:14px 16px;border-radius:13px;background:#191b24;border:1px solid #34303a;color:#b5b7c3;font-size:11px;line-height:1.6}.disclaimer strong{color:#f0d4a1}.footer{padding:25px 0 0;text-align:center;color:#657087;font-size:11px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#f5f7ff;color:#111827;padding:11px 16px;border-radius:99px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.wrap{padding:16px 13px 38px}.top{padding-bottom:17px}.layout{grid-template-columns:1fr}.panel{padding:18px}.wheel-box{width:min(100%,360px)}.info{grid-template-columns:1fr}.info article{display:grid;grid-template-columns:25px 1fr;column-gap:8px}.info article i{grid-row:span 2;margin-top:2px}.info h3{margin:0 0 3px}.hero{margin:8px auto 20px}.hero h1{letter-spacing:-1.6px}.result{min-height:190px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="wordmark">SPIN<span>&</span>WIN</div><div class="pill"><i></i> UGANDA EDITION</div></header>
+<section class="hero"><div class="eyebrow">A little luck never hurt</div><h1>Spin it. See what<br><span>lands.</span></h1><p>Take up to 10 spins on the Uganda prize wheel. Get a demo result and share the fun with your people.</p></section>
+<main class="layout">
+<section class="panel wheel-panel">
+<div class="panel-head"><strong>Today's wheel</strong><div class="spins">Spins left: <b id="spinsLeft">10</b>/10</div></div>
+<div class="wheel-box"><div class="pointer"></div><canvas id="wheel" width="800" height="800" aria-label="Prize wheel"></canvas><div class="hub">SPIN</div></div>
+<button class="spin-btn" id="spinBtn"><i data-lucide="rotate-cw"></i> SPIN THE WHEEL</button>
+<p class="note">Each visitor gets 10 demo spins on this device. Results are for entertainment only.</p>
+</section>
+<aside class="side">
+<section class="panel result"><span class="label">Your latest result</span><div class="amount" id="amount">UGX --</div><p id="resultText">Your result will appear here after your first spin.</p><span class="demo-tag"><i data-lucide="flask-conical"></i> Demo result</span><button class="share" id="shareBtn" disabled style="margin-top:16px"><i data-lucide="message-circle"></i> SHARE ON WHATSAPP</button></section>
+<div class="stats"><div class="stat"><small>Total spins used</small><strong id="used">0 / 10</strong></div><div class="stat"><small>Last result</small><strong id="last" style="font-size:17px">--</strong></div></div>
+</aside>
+</main>
+<div class="ad-slot" aria-label="Advertisement placement">Advertisement space</div>
+<section class="info">
+<article><i data-lucide="mouse-pointer-click"></i><h3>1. Tap spin</h3><p>Hit the button and watch the wheel land on a random demo amount.</p></article>
+<article><i data-lucide="ticket"></i><h3>2. See your result</h3><p>You have up to ten spins. Your latest result appears beside the wheel.</p></article>
+<article><i data-lucide="share-2"></i><h3>3. Share the fun</h3><p>Send your demo result to WhatsApp. Sharing is optional and never required to spin.</p></article>
+</section>
+<div class="disclaimer"><strong>Important:</strong> This is an entertainment demo. The UGX amounts shown are simulated results, not cash, mobile money, a redeemable voucher, or a promise of payment. No money is awarded or paid by this website. Do not share payment details or pay anyone to claim a demo result.</div>
+<footer class="footer">Made for fun in Uganda · No payment required</footer>
+</div><div class="toast" id="toast">Shared link copied</div>
+<script>
+const prizes=[150000,100000,50000,20000,10000,5000,2000,1000];
+const colors=['#9b7bff','#283c63','#ff6b9d','#254e50','#d59a45','#49356f','#4b7290','#47602c'];
+const canvas=document.getElementById('wheel'),ctx=canvas.getContext('2d');
+const cx=400,cy=400,r=365,step=Math.PI*2/prizes.length;
+let rotation=0,busy=false,lastPrize=null;
+const saved=JSON.parse(localStorage.getItem('ugSpinDemo')||'{}');
+let used=Math.min(10,Math.max(0,Number(saved.used)||0));
+function draw(){
+ ctx.clearRect(0,0,800,800);
+ prizes.forEach((v,i)=>{const a=rotation+i*step-Math.PI/2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a,a+step);ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#0b0e17';ctx.stroke();
+ const mid=a+step/2;ctx.save();ctx.translate(cx+Math.cos(mid)*245,cy+Math.sin(mid)*245);ctx.rotate(mid+Math.PI/2);ctx.fillStyle='#fff';ctx.font='700 29px DM Sans';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(v>=1000?(v/1000)+'K':String(v),0,0);ctx.restore();});
+ ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.lineWidth=12;ctx.strokeStyle='#e8edff';ctx.stroke();
+}
+function update(){document.getElementById('spinsLeft').textContent=10-used;document.getElementById('used').textContent=used+' / 10';document.getElementById('spinBtn').disabled=used>=10||busy;}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100);}
+function money(n){return 'UGX '+n.toLocaleString('en-US');}
+function spin(){
+ if(busy||used>=10)return;busy=true;update();
+ const index=Math.floor(Math.random()*prizes.length),target=(Math.PI*2*6)+(Math.PI*2-(index*step+step/2))-rotation%(Math.PI*2);
+ const start=rotation,duration=4300,begin=performance.now();
+ function frame(now){const t=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-t,4);rotation=start+target*ease;draw();if(t<1)requestAnimationFrame(frame);else{busy=false;used++;lastPrize=prizes[index];localStorage.setItem('ugSpinDemo',JSON.stringify({used,lastPrize}));document.getElementById('amount').textContent=money(lastPrize);document.getElementById('resultText').textContent='Your wheel landed on '+money(lastPrize)+'. This is a simulated demo result, not a cash reward.';document.getElementById('last').textContent=(lastPrize/1000)+'K';document.getElementById('shareBtn').disabled=false;update();}}
+ requestAnimationFrame(frame);
+}
+document.getElementById('spinBtn').addEventListener('click',spin);
+document.getElementById('shareBtn').addEventListener('click',()=>{if(!lastPrize)return;const msg='I tried the Uganda Spin & Win wheel 😂 My demo result showed '+money(lastPrize)+'. It is just for fun, try it here: '+location.href;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');});
+draw();update();if(window.lucide)lucide.createIcons();
+</script>
+</body></html>
