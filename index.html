@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b12"><meta name="application-name" content="Uganda Spin & Win"><meta name="description" content="Try the Uganda Spin & Win wheel. Ten spins, fun demo results and easy WhatsApp sharing.">
+<meta name="theme-color" content="#090b12"><meta name="application-name" content="Uganda Spin & Win"><meta name="description" content="Spin the Uganda prize wheel, submit your details and share the website to request prize verification.">
 <title>Uganda Spin & Win</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -28,34 +28,50 @@ button{font:inherit}.wrap{max-width:1080px;margin:auto;padding:22px 18px 56px}.t
 <body>
 <div class="wrap">
 <header class="top"><div class="wordmark">SPIN<span>&</span>WIN</div><div class="pill"><i></i> UGANDA EDITION</div></header>
-<section class="hero"><div class="eyebrow">A little luck never hurt</div><h1>Spin it. See what<br><span>lands.</span></h1><p>Take up to 10 spins on the Uganda prize wheel. Get a demo result and share the fun with your people.</p></section>
+<section class="hero"><div class="eyebrow">A little luck never hurt</div><h1>Spin it. See what<br><span>lands.</span></h1><p>Spin the Uganda prize wheel. If you land on a prize, enter your details and complete the WhatsApp sharing task to request verification.</p></section>
 <main class="layout">
 <section class="panel wheel-panel">
 <div class="panel-head"><strong>Today's wheel</strong><div class="spins">Spins left: <b id="spinsLeft">10</b>/10</div></div>
 <div class="wheel-box"><div class="pointer"></div><canvas id="wheel" width="800" height="800" aria-label="Prize wheel"></canvas><div class="hub">SPIN</div></div>
 <button class="spin-btn" id="spinBtn"><i data-lucide="rotate-cw"></i> SPIN THE WHEEL</button>
-<p class="note">Each visitor gets 10 demo spins on this device. Results are for entertainment only.</p>
+<p class="note">You have up to 10 spins. Prize claims are subject to manual verification.</p>
 </section>
 <aside class="side">
-<section class="panel result"><span class="label">Your latest result</span><div class="amount" id="amount">UGX --</div><p id="resultText">Your result will appear here after your first spin.</p><span class="demo-tag"><i data-lucide="flask-conical"></i> Demo result</span><button class="share" id="shareBtn" disabled style="margin-top:16px"><i data-lucide="message-circle"></i> SHARE ON WHATSAPP</button></section>
+<section class="panel result"><span class="label">Your latest result</span><div class="amount" id="amount">UGX --</div><p id="resultText">Your prize result will appear here after your spin.</p><span class="demo-tag" id="resultBadge"><i data-lucide="gift"></i> Prize result</span><button class="share" id="shareBtn" disabled style="margin-top:16px"><i data-lucide="message-circle"></i> START WHATSAPP SHARING</button></section>
 <div class="stats"><div class="stat"><small>Total spins used</small><strong id="used">0 / 10</strong></div><div class="stat"><small>Last result</small><strong id="last" style="font-size:17px">--</strong></div></div>
 </aside>
 </main>
-<div class="ad-slot" aria-label="Advertisement placement">Advertisement space</div>
+
+<section class="panel" id="claimPanel" style="margin-top:18px;display:none">
+  <div class="panel-head"><strong>Prize claim details</strong><div class="spins">Manual review</div></div>
+  <p style="color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px">You landed on <b id="claimAmount" style="color:var(--lime)"></b>. Enter your details, then share the website with five WhatsApp contacts.</p>
+  <div style="display:grid;gap:10px">
+    <label style="font-size:12px;color:var(--muted)">Full name<input id="claimName" autocomplete="name" placeholder="Enter your full name" style="display:block;width:100%;margin-top:6px;padding:13px;border:1px solid var(--line);border-radius:10px;background:#090e18;color:var(--text);font:inherit"></label>
+    <label style="font-size:12px;color:var(--muted)">Phone number<input id="claimPhone" autocomplete="tel" inputmode="tel" placeholder="e.g. 07XXXXXXXX" style="display:block;width:100%;margin-top:6px;padding:13px;border:1px solid var(--line);border-radius:10px;background:#090e18;color:var(--text);font:inherit"></label>
+    <div style="background:#111725;border:1px solid var(--line);border-radius:12px;padding:14px">
+      <strong style="font:600 13px 'Space Grotesk'">WhatsApp sharing task</strong>
+      <p style="font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 10px">Open WhatsApp sharing five times and send the message to five contacts.</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span id="shareProgress" style="font-size:12px;color:var(--lime)">0 / 5 shares opened</span><button class="share" id="shareFiveBtn" style="width:auto;padding:10px 13px">SHARE</button></div>
+    </div>
+    <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);line-height:1.5"><input type="checkbox" id="confirmShare" style="margin-top:2px"> I have sent the message to five WhatsApp contacts.</label>
+    <button class="spin-btn" id="claimBtn" disabled>SUBMIT CLAIM FOR REVIEW</button>
+    <p id="claimStatus" style="font-size:12px;color:var(--muted);line-height:1.5;margin:0"></p>
+  </div>
+</section>\n<div class="ad-slot" aria-label="Advertisement placement">Advertisement space</div>
 <section class="info">
-<article><i data-lucide="mouse-pointer-click"></i><h3>1. Tap spin</h3><p>Hit the button and watch the wheel land on a random demo amount.</p></article>
-<article><i data-lucide="ticket"></i><h3>2. See your result</h3><p>You have up to ten spins. Your latest result appears beside the wheel.</p></article>
-<article><i data-lucide="share-2"></i><h3>3. Share the fun</h3><p>Send your demo result to WhatsApp. Sharing is optional and never required to spin.</p></article>
+<article><i data-lucide="mouse-pointer-click"></i><h3>1. Tap spin</h3><p>Spin the wheel to see the amount you may claim.</p></article>
+<article><i data-lucide="ticket"></i><h3>2. See your result</h3><p>Enter your name and phone number if you land on a prize.</p></article>
+<article><i data-lucide="share-2"></i><h3>3. Share the fun</h3><p>Share the website with five WhatsApp contacts, then submit your claim for review.</p></article>
 </section>
-<div class="disclaimer"><strong>Important:</strong> This is an entertainment demo. The UGX amounts shown are simulated results, not cash, mobile money, a redeemable voucher, or a promise of payment. No money is awarded or paid by this website. Do not share payment details or pay anyone to claim a demo result.</div>
-<footer class="footer">Made for fun in Uganda · No payment required</footer>
+<div class="disclaimer"><strong>Prize notice:</strong> Landing on an amount does not mean payment has been made. Submit accurate contact details and complete the sharing task. All claims are reviewed manually; approval and payment are not automatic. Never pay a fee to claim a prize.</div>
+<footer class="footer">Uganda Spin & Win · Claims reviewed manually</footer>
 </div><div class="toast" id="toast">Shared link copied</div>
 <script>
 const prizes=[150000,100000,50000,20000,10000,5000,2000,1000];
 const colors=['#9b7bff','#283c63','#ff6b9d','#254e50','#d59a45','#49356f','#4b7290','#47602c'];
 const canvas=document.getElementById('wheel'),ctx=canvas.getContext('2d');
 const cx=400,cy=400,r=365,step=Math.PI*2/prizes.length;
-let rotation=0,busy=false,lastPrize=null;
+let rotation=0,busy=false,lastPrize=null,sharesOpened=0;
 const saved=JSON.parse(localStorage.getItem('ugSpinDemo')||'{}');
 let used=Math.min(10,Math.max(0,Number(saved.used)||0));
 function draw(){
@@ -71,11 +87,18 @@ function spin(){
  if(busy||used>=10)return;busy=true;update();
  const index=Math.floor(Math.random()*prizes.length),target=(Math.PI*2*6)+(Math.PI*2-(index*step+step/2))-rotation%(Math.PI*2);
  const start=rotation,duration=4300,begin=performance.now();
- function frame(now){const t=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-t,4);rotation=start+target*ease;draw();if(t<1)requestAnimationFrame(frame);else{busy=false;used++;lastPrize=prizes[index];localStorage.setItem('ugSpinDemo',JSON.stringify({used,lastPrize}));document.getElementById('amount').textContent=money(lastPrize);document.getElementById('resultText').textContent='Your wheel landed on '+money(lastPrize)+'. This is a simulated demo result, not a cash reward.';document.getElementById('last').textContent=(lastPrize/1000)+'K';document.getElementById('shareBtn').disabled=false;update();}}
+ function frame(now){const t=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-t,4);rotation=start+target*ease;draw();if(t<1)requestAnimationFrame(frame);else{busy=false;used++;lastPrize=prizes[index];localStorage.setItem('ugSpinDemo',JSON.stringify({used,lastPrize}));document.getElementById('amount').textContent=money(lastPrize);document.getElementById('resultText').textContent='Your wheel landed on '+money(lastPrize)+'. Enter your details below to request prize verification.';document.getElementById('last').textContent=(lastPrize/1000)+'K';document.getElementById('shareBtn').disabled=false;document.getElementById('claimPanel').style.display='block';document.getElementById('claimAmount').textContent=money(lastPrize);document.getElementById('claimPanel').scrollIntoView({behavior:'smooth',block:'nearest'});update();}}
  requestAnimationFrame(frame);
 }
 document.getElementById('spinBtn').addEventListener('click',spin);
-document.getElementById('shareBtn').addEventListener('click',()=>{if(!lastPrize)return;const msg='I tried the Uganda Spin & Win wheel 😂 My demo result showed '+money(lastPrize)+'. It is just for fun, try it here: https://luckyspin.de5.net';window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');});
+function shareMessage(){return 'thought it was fake 😂 but I actually got the UGX '+lastPrize.toLocaleString('en-US')+', try it out\\nhttps://luckyspin.de5.net';}
+function openShare(){if(!lastPrize)return;window.open('https://wa.me/?text='+encodeURIComponent(shareMessage()),'_blank','noopener');sharesOpened=Math.min(5,sharesOpened+1);document.getElementById('shareProgress').textContent=sharesOpened+' / 5 shares opened';}
+document.getElementById('shareBtn').addEventListener('click',()=>{openShare();document.getElementById('claimPanel').scrollIntoView({behavior:'smooth',block:'nearest'});});
+document.getElementById('shareFiveBtn').addEventListener('click',openShare);
+function validateClaim(){const ok=document.getElementById('claimName').value.trim().length>1&&document.getElementById('claimPhone').value.trim().length>=9&&document.getElementById('confirmShare').checked&&sharesOpened>=5;document.getElementById('claimBtn').disabled=!ok;}
+['claimName','claimPhone','confirmShare'].forEach(id=>document.getElementById(id).addEventListener('input',validateClaim));
+document.getElementById('confirmShare').addEventListener('change',validateClaim);
+document.getElementById('claimBtn').addEventListener('click',()=>{const name=document.getElementById('claimName').value.trim(),phone=document.getElementById('claimPhone').value.trim();if(!lastPrize||!name||phone.length<9||!document.getElementById('confirmShare').checked||sharesOpened<5)return;document.getElementById('claimBtn').disabled=true;document.getElementById('claimBtn').textContent='CLAIM READY FOR MANUAL REVIEW';document.getElementById('claimStatus').textContent='Your details are currently only on this device. A claim inbox or backend must be connected before submissions can reach the site owner. Keep this page open and provide your details through the owner’s official verification channel.';});
 draw();update();if(window.lucide)lucide.createIcons();
 </script>
 </body></html>
