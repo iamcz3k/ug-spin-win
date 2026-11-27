@@ -47,7 +47,7 @@ label{display:block;font-size:12px;font-weight:750;color:#ded8ec;margin:11px 0 5
 </form><p class="status" id="claimStatus" role="status"></p>
 </dialog>
 <script>
-const prizes=[1000,2000,5000,10000,15000,20000,25000,50000,75000,100000];
+const prizes=[35000,40000,50000,60000,75000,100000,150000,200000,250000,300000];
 const fmt=n=>'UGX '+Number(n).toLocaleString('en-UG');
 const wheel=document.getElementById('wheel'),labels=document.getElementById('labels'),spin=document.getElementById('spin'),amount=document.getElementById('amount'),result=document.getElementById('result'),won=document.getElementById('won'),dialog=document.getElementById('claimDialog'),shareBtn=document.getElementById('shareBtn'),submitClaim=document.getElementById('submitClaim');
 prizes.forEach((p,i)=>{const s=document.createElement('span');s.textContent=fmt(p);s.style.transform='rotate('+(i*36+18)+'deg)';labels.appendChild(s)});
